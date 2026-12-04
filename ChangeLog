@@ -1,3 +1,7 @@
+2026-12-04  Dirk Eddelbuettel  <edd@debian.org>
+
+	* .codecov.yml (ignore): Small path correction
+
 2026-11-23  Dirk Eddelbuettel  <edd@debian.org>
 
 	* R/RcppArmadillo.package.skeleton.R: Move #nocov up to cover

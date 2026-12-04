@@ -13,7 +13,5 @@ coverage:
 comment: false
 
 ignore:
-  - "inst/include/current/armadillo"
-  - "inst/include/current/armadillo_bits"
-  - "inst/include/legacy/armadillo"
-  - "inst/include/legacy/armadillo_bits"
+  - "inst/include/armadillo"
+  - "inst/include/armadillo_bits"
