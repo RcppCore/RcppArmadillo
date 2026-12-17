@@ -1432,6 +1432,9 @@ diskio::save_hdf5_binary(const Mat<eT>& x, const hdf5_name& spec, std::string& e
     H5Tclose(datatype);
     H5Sclose(dataspace);
     for(size_t i = 0; i < groups.size(); ++i)  { H5Gclose(groups[i]); }
+    
+    if(save_okay)  { H5Fflush(file, H5F_SCOPE_LOCAL); }
+    
     H5Fclose(file);
     
     if((use_existing_file == false) && (save_okay == true))  { save_okay = diskio::safe_rename(tmp_name, spec.filename); }
@@ -1609,7 +1612,7 @@ diskio::load_raw_binary(Mat<eT>& x, std::istream& f, std::string& err_msg)
   
   f.clear();
   f.seekg(0, ios::end);
-
+  
   f.clear();
   const std::streampos pos2 = f.tellg();
   
@@ -4129,6 +4132,9 @@ diskio::save_hdf5_binary(const Cube<eT>& x, const hdf5_name& spec, std::string& 
     H5Tclose(datatype);
     H5Sclose(dataspace);
     for(size_t i = 0; i < groups.size(); ++i)  { H5Gclose(groups[i]); }
+    
+    if(save_okay)  { H5Fflush(file, H5F_SCOPE_LOCAL); }
+    
     H5Fclose(file);
     
     if((use_existing_file == false) && (save_okay == true))  { save_okay = diskio::safe_rename(tmp_name, spec.filename); }

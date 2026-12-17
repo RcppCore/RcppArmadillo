@@ -968,7 +968,9 @@ arma_assert_same_size(const Mat<eT1>& A, const subview_cube<eT2>& B, const char*
 
 
 template<typename eT, typename T1>
-inline
+arma_cold
+arma_noinline
+static
 void
 arma_assert_cube_as_mat(const Mat<eT>& M, const T1& Q, const char* x, const bool check_compat_size)
   {

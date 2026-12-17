@@ -594,16 +594,4 @@ log_add_exp(eT log_a, eT log_b)
 
 
 
-// DO NOT USE; kept only for compatibility with old user code
-template<typename eT>
-[[deprecated]]
-inline
-typename arma_real_only<eT>::result
-log_add(eT log_a, eT log_b)
-  {
-  return priv::internal_log_add_exp(log_a, log_b);
-  }
-
-
-
 //! @}
