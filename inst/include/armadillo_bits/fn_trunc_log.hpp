@@ -24,19 +24,18 @@
 template<typename eT>
 arma_warn_unused
 inline
-static
 typename arma_real_only<eT>::result
 trunc_log(const eT x)
   {
   if(std::numeric_limits<eT>::is_iec559)
     {
-    if(x == std::numeric_limits<eT>::infinity())
+    if(x != std::numeric_limits<eT>::infinity())
       {
-      return Datum<eT>::log_max;
+      return (x <= eT(0)) ? Datum<eT>::log_min : std::log(x);
       }
     else
       {
-      return (x <= eT(0)) ? Datum<eT>::log_min : std::log(x);
+      return Datum<eT>::log_max;
       }
     }
   else
@@ -50,7 +49,6 @@ trunc_log(const eT x)
 template<typename eT>
 arma_warn_unused
 inline
-static
 typename arma_integral_only<eT>::result
 trunc_log(const eT x)
   {
@@ -62,7 +60,6 @@ trunc_log(const eT x)
 template<typename T>
 arma_warn_unused
 inline
-static
 std::complex<T>
 trunc_log(const std::complex<T>& x)
   {

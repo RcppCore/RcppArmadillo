@@ -241,6 +241,7 @@ arma_rng::unlock_producer()
 #endif
 
 
+arma_cold
 inline
 void
 arma_rng::set_seed(const arma_rng::seed_type val)

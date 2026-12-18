@@ -3,6 +3,20 @@
 \newcommand{\ghpr}{\href{https://github.com/RcppCore/RcppArmadillo/pull/#1}{##1}}
 \newcommand{\ghit}{\href{https://github.com/RcppCore/RcppArmadillo/issues/#1}{##1}}
 
+\section{Changes in RcppArmadillo version 15.8.1-1 (2026-12-17)}{
+  \itemize{
+    \item Upgraded to Armadillo release 15.8.1 (Medium Roast Chill)
+    \itemize{
+      \item Minor fix for function signatures of \code{trunc_exp()} and
+      \code{trunc_log()}
+      \item Added option \code{ARMA_LOG_SUBNORMAL_MIN} to use subnormal minimum for
+      \code{trunc_log()} and \code{datum::log_min}
+      \item Ensure saved data is flushed when using the HDF5 storage format
+    }
+    \item Micro tweaks to code coverage reporting
+  }
+}
+
 \section{Changes in RcppArmadillo version 15.8.0-1 (2026-11-22)}{
   \itemize{
     \item Upgraded to Armadillo release 15.8.0 (Medium Roast Chill)

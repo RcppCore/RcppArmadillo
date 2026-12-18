@@ -24,7 +24,6 @@
 template<typename eT>
 arma_warn_unused
 inline
-static
 typename arma_real_only<eT>::result
 trunc_exp(const eT x)
   {
@@ -43,7 +42,6 @@ trunc_exp(const eT x)
 template<typename eT>
 arma_warn_unused
 inline
-static
 typename arma_integral_only<eT>::result
 trunc_exp(const eT x)
   {
@@ -55,7 +53,6 @@ trunc_exp(const eT x)
 template<typename T>
 arma_warn_unused
 inline
-static
 std::complex<T>
 trunc_exp(const std::complex<T>& x)
   {

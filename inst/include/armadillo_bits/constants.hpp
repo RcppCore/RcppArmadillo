@@ -143,6 +143,37 @@ namespace priv
       return std::numeric_limits<eT>::lowest();
       }
     
+    
+    //
+    
+    
+    template<typename eT>
+    static
+    inline
+    eT
+    log_subnormal_min()
+      {
+      typedef typename get_pod_type<eT>::result T;
+      
+      // NOTE: std::numeric_limits<T>::denorm_min() may be treated as zero in fast-math mode or if the platform doesn't support subnormal values
+      
+      constexpr bool has_denorm = (std::numeric_limits<T>::is_iec559) && (std::numeric_limits<T>::denorm_min() > T(0)) && (std::numeric_limits<T>::denorm_min() < std::numeric_limits<T>::min());
+      
+      if(has_denorm)
+        {
+        const volatile T T_denorm_min = std::numeric_limits<T>::denorm_min();
+        const volatile T T_one        = T(1);
+        
+        // using "volatile" as a best-effort heuristic to prevent the test below being optimised away
+        
+        return ((T_denorm_min * T_one) > T(0)) ? eT( std::log(std::numeric_limits<T>::denorm_min()) ) : eT( std::log(std::numeric_limits<T>::min()) );
+        }
+      else
+        {
+        return eT( std::log(std::numeric_limits<T>::min()) );
+        }
+      }
+    
     };
   }
 
@@ -219,9 +250,13 @@ template<typename eT> const eT Datum<eT>::gratio      = eT(1.6180339887498948482
 template<typename eT> const eT Datum<eT>::sqrt2       = eT(1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727);
 template<typename eT> const eT Datum<eT>::sqrt2pi     = eT(2.5066282746310005024157652848110452530069867406099383166299235763422936546078419749465958383780572661);
 template<typename eT> const eT Datum<eT>::log_sqrt2pi = eT(0.9189385332046727417803297364056176398613974736377834128171515404827656959272603976947432986359541976);
-template<typename eT> const eT Datum<eT>::eps         = std::numeric_limits<eT>::epsilon();
-template<typename eT> const eT Datum<eT>::log_min     = std::log(std::numeric_limits<eT>::min());
-template<typename eT> const eT Datum<eT>::log_max     = std::log(std::numeric_limits<eT>::max());
+template<typename eT> const eT Datum<eT>::eps         = eT( std::numeric_limits<typename get_pod_type<eT>::result>::epsilon() );
+#if defined(ARMA_LOG_SUBNORMAL_MIN)
+template<typename eT> const eT Datum<eT>::log_min     = priv::Datum_helper::log_subnormal_min<eT>();
+#else
+template<typename eT> const eT Datum<eT>::log_min     = eT( std::log(std::numeric_limits<typename get_pod_type<eT>::result>::min()) );
+#endif
+template<typename eT> const eT Datum<eT>::log_max     = eT( std::log(std::numeric_limits<typename get_pod_type<eT>::result>::max()) );
 template<typename eT> const eT Datum<eT>::nan         = priv::Datum_helper::nan<eT>();
 template<typename eT> const eT Datum<eT>::inf         = priv::Datum_helper::pos_inf<eT>();
 template<typename eT> const eT Datum<eT>::pos_inf     = priv::Datum_helper::pos_inf<eT>();
